@@ -31,6 +31,6 @@ class AuthController extends Controller
     public function logout(Request $request)
     {
         $request->session()->forget('admin_authenticated');
-        return redirect()->route('products.index')->with('success', 'Log out successfully');
+        return redirect()->route('admin.login')->with('success', 'Log out successfully');
     }
 }
