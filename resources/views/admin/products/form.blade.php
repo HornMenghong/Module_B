@@ -37,12 +37,25 @@
                 <label>Product Image</label>
 
                 {{-- Preview area --}}
-                <div style="margin-bottom: 10px;">
+                {{-- <div style="margin-bottom: 10px;">
                     @if ($product->image_path && \Illuminate\Support\Facades\Storage::disk('public')->exists($product->image_path))
                         <img id="imagePreview" src="{{ asset('storage/' . $product->image_path) }}" alt="Preview"
                             width="150">
                     @else
                         <div
+                            style="display: grid; place-content: center; width: 200px; height: 200px; background: #ccc; color: white;">
+                            No Image
+                        </div>
+                    @endif
+                </div> --}}
+
+                <div style="margin-bottom: 10px;">
+                    @if ($product->image_path && \Illuminate\Support\Facades\Storage::disk('public')->exists($product->image_path))
+                        <img id="imagePreview" src="{{ asset('storage/' . $product->image_path) }}" alt="Preview"
+                            width="150">
+                    @else
+                        <img id="imagePreview" src="" alt="Preview" width="150" style="display: none;">
+                        <div id="noImage"
                             style="display: grid; place-content: center; width: 200px; height: 200px; background: #ccc; color: white;">
                             No Image
                         </div>
@@ -203,7 +216,7 @@
     </div>
 
     {{-- Script for Image Handling --}}
-    <script>
+    {{-- <script>
         document.addEventListener('DOMContentLoaded', function() {
             const dropZone = document.getElementById('dropZone');
             const imageInput = document.getElementById('imageInput');
@@ -246,6 +259,79 @@
                 previewImg.src = initialSrc;
                 cancelBtn.style.display = 'none';
                 if (deleteBtn) deleteBtn.style.display = 'inline-block';
+            });
+        });
+    </script> --}}
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const dropZone = document.getElementById('dropZone');
+            const imageInput = document.getElementById('imageInput');
+            const previewImg = document.getElementById('imagePreview');
+            const noImage = document.getElementById('noImage');
+            const cancelBtn = document.getElementById('cancelImageBtn');
+            const deleteBtn = document.getElementById('deleteImageBtn');
+            const initialSrc = previewImg.src;
+
+            dropZone.addEventListener('click', () => imageInput.click());
+
+            ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+                dropZone.addEventListener(eventName, e => e.preventDefault());
+            });
+
+            dropZone.addEventListener('drop', function(e) {
+                if (e.dataTransfer.files.length > 0) {
+                    imageInput.files = e.dataTransfer.files;
+                    handlePreview(e.dataTransfer.files[0]);
+                }
+            });
+
+            imageInput.addEventListener('change', function() {
+                if (this.files.length > 0) {
+                    handlePreview(this.files[0]);
+                }
+            });
+
+            function handlePreview(file) {
+                const reader = new FileReader();
+
+                reader.onload = function(e) {
+                    previewImg.src = e.target.result;
+                    previewImg.style.display = 'block';
+
+                    if (noImage) {
+                        noImage.style.display = 'none';
+                    }
+
+                    cancelBtn.style.display = 'inline-block';
+
+                    if (deleteBtn) {
+                        deleteBtn.style.display = 'none';
+                    }
+                };
+
+                reader.readAsDataURL(file);
+            }
+
+            cancelBtn.addEventListener('click', function() {
+                imageInput.value = '';
+                previewImg.src = initialSrc;
+
+                if (initialSrc) {
+                    previewImg.style.display = 'block';
+                } else {
+                    previewImg.style.display = 'none';
+
+                    if (noImage) {
+                        noImage.style.display = 'grid';
+                    }
+                }
+
+                cancelBtn.style.display = 'none';
+
+                if (deleteBtn) {
+                    deleteBtn.style.display = 'inline-block';
+                }
             });
         });
     </script>
