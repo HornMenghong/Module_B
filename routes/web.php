@@ -72,6 +72,7 @@ Route::prefix('xx_module_b')->group(function () {
     Route::middleware('dashboard.auth')->group(function () {
 
         Route::get('/dashboard', [dashboardController::class, 'dashboard'])->name('dashboard');
+<<<<<<< HEAD
         Route::get('/products/{gtin}', [ProductController::class, 'show'])->name('products.show');
         Route::get('/gtin', [gtinController::class, 'index'])->name('gtin');
         Route::post('/gtin', [GtinController::class, 'verify'])->name('gtin.verify.submit');
@@ -85,6 +86,29 @@ Route::prefix('xx_module_b')->group(function () {
         Route::delete('/reviews/{review}', [ReviewController::class, 'destroy'])->name('reviews.destroy');
         Route::get('/profile', [UserController::class, 'editProfile'])->name('profile.edit');
         Route::post('/profile/avatar', [UserController::class, 'updateAvatar'])->name('profile.avatar.update');
+=======
+
+        Route::get('/products/{gtin}', [ProductController::class, 'show'])->name('products.show');
+
+        Route::get('/gtin', [gtinController::class, 'index'])->name('gtin');
+
+        Route::post('/gtin', [GtinController::class, 'verify'])->name('gtin.verify.submit');
+    });
+
+    // User Routes
+    Route::middleware('auth')->group(function () {
+
+        Route::post('/products/{gtin}/reviews', [ReviewController::class, 'store'])->name('reviews.store');
+
+        Route::put('/reviews/{review}', [ReviewController::class, 'update'])->name('reviews.update');
+
+        Route::delete('/reviews/{review}', [ReviewController::class, 'destroy'])->name('reviews.destroy');
+
+        Route::get('/profile', [UserController::class, 'editProfile'])->name('profile.edit');
+
+        Route::post('/profile/avatar', [UserController::class, 'updateAvatar'])->name('profile.avatar.update');
+
+>>>>>>> 2b2ee98dbe44c2e9a443c9d9399bd05f24e097ef
         Route::delete('/profile/avatar', [UserController::class, 'destroyAvatar'])->name('profile.avatar.destroy');
     });
 });
