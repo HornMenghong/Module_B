@@ -19,7 +19,7 @@
                         style="display: flex; align-items: center; gap: 8px; text-decoration: none; color: inherit;">
                         <img src="{{ auth()->user()->avatar_url }}" alt="Avatar"
                             style="width: 30px; height: 30px; border-radius: 50%; object-fit: cover;">
-                        <span>{{ auth()->user()->username }}</span>
+                        <span>{{ auth()->user()->name }}</span>
                     </a>
                 @endauth
                 @if (session('admin_authenticated'))

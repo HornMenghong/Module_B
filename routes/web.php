@@ -9,8 +9,11 @@ use App\Http\Controllers\Auth\UserController;
 use App\Http\Controllers\dashboardController;
 use App\Http\Controllers\gtinController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Api\ProductApiController;
 
 Route::prefix('xx_module_b')->group(function () {
+    Route::get('/products.json', [ProductApiController::class, 'index'])->name('products.index');
+    Route::get('/products/{gtin}.json', [ProductApiController::class, 'show'])->name('products.show');
 
     // Default Landing
     Route::get('/', function () {
@@ -68,47 +71,30 @@ Route::prefix('xx_module_b')->group(function () {
         Route::delete('/products/{gtin}/image', [ProductController::class, 'destroyImage'])->name('admin.products.image.destroy');
     });
 
+    // User Routes
+    Route::middleware('auth')->group(function () {
+
+        Route::post('/products/{gtin}/reviews', [ReviewController::class, 'store'])->name('reviews.store');
+        Route::put('/reviews/{review}', [ReviewController::class, 'update'])->name('reviews.update');
+        Route::delete('/reviews/{review}', [ReviewController::class, 'destroy'])->name('reviews.destroy');
+        Route::get('/profile', [UserController::class, 'editProfile'])->name('profile.edit');
+        Route::post('/profile/avatar', [UserController::class, 'updateAvatar'])->name('profile.avatar.update');
+        Route::delete('/profile/avatar', [UserController::class, 'destroyAvatar'])->name('profile.avatar.destroy');
+
+        Route::get('/products/{gtin}', [ProductController::class, 'show'])->name('products.show');
+
+        Route::get('/gtin', [gtinController::class, 'index'])->name('gtin');
+
+        Route::post('/gtin', [GtinController::class, 'verify'])->name('gtin.verify.submit');
+        
+    });
+
     // Shared Routes
     Route::middleware('dashboard.auth')->group(function () {
 
         Route::get('/dashboard', [dashboardController::class, 'dashboard'])->name('dashboard');
-<<<<<<< HEAD
         Route::get('/products/{gtin}', [ProductController::class, 'show'])->name('products.show');
         Route::get('/gtin', [gtinController::class, 'index'])->name('gtin');
         Route::post('/gtin', [GtinController::class, 'verify'])->name('gtin.verify.submit');
-    });
-
-    // User Routes
-    Route::middleware('auth')->group(function () {
-
-        Route::post('/products/{gtin}/reviews', [ReviewController::class, 'store'])->name('reviews.store');
-        Route::put('/reviews/{review}', [ReviewController::class, 'update'])->name('reviews.update');
-        Route::delete('/reviews/{review}', [ReviewController::class, 'destroy'])->name('reviews.destroy');
-        Route::get('/profile', [UserController::class, 'editProfile'])->name('profile.edit');
-        Route::post('/profile/avatar', [UserController::class, 'updateAvatar'])->name('profile.avatar.update');
-=======
-
-        Route::get('/products/{gtin}', [ProductController::class, 'show'])->name('products.show');
-
-        Route::get('/gtin', [gtinController::class, 'index'])->name('gtin');
-
-        Route::post('/gtin', [GtinController::class, 'verify'])->name('gtin.verify.submit');
-    });
-
-    // User Routes
-    Route::middleware('auth')->group(function () {
-
-        Route::post('/products/{gtin}/reviews', [ReviewController::class, 'store'])->name('reviews.store');
-
-        Route::put('/reviews/{review}', [ReviewController::class, 'update'])->name('reviews.update');
-
-        Route::delete('/reviews/{review}', [ReviewController::class, 'destroy'])->name('reviews.destroy');
-
-        Route::get('/profile', [UserController::class, 'editProfile'])->name('profile.edit');
-
-        Route::post('/profile/avatar', [UserController::class, 'updateAvatar'])->name('profile.avatar.update');
-
->>>>>>> 2b2ee98dbe44c2e9a443c9d9399bd05f24e097ef
-        Route::delete('/profile/avatar', [UserController::class, 'destroyAvatar'])->name('profile.avatar.destroy');
     });
 });
