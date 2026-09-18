@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Models\Category;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Validator;
 
 class CategoryController extends Controller
 {
@@ -25,11 +26,23 @@ class CategoryController extends Controller
 
     public function update(Request $request, Category $category)
     {
-        $data = $request->validate([
-            'name' => 'required|string|max:255|unique:categories,name'
+        $validator = Validator::make($request->all(), [
+            // The suffix tells Laravel to ignore this category's row when checking for duplicates
+            'name' => 'required|string|max:255|unique:categories,name,' . $category->id
         ]);
-        $category->update($data);
-        return back()->with(['success' => 'Category update successfully']);
+
+        // 2. Catch the failure and attach the 'edit_id' to isolate the view UI
+        if ($validator->fails()) {
+            return back()
+                ->withErrors($validator)
+                ->withInput()
+                ->with('edit_id', $category->id);
+        }
+
+        // 3. Update using the validated data array
+        $category->update($validator->validated());
+        
+        return back()->with('success', 'Category updated successfully');
     }
     
     public function destroy(Category $category)

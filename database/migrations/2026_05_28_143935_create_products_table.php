@@ -14,8 +14,10 @@ return new class extends Migration
         Schema::create('products', function (Blueprint $table) {
             $table->id();
             $table->string('gtin', 14)->unique();
-            $table->string('name');
-            $table->text('description');
+            $table->string('name_en');
+            $table->string('name_fr');
+            $table->text('description_en');
+            $table->text('description_fr');
             $table->string('brand');
             $table->foreignId('category_id')->constrained('categories')->restrictOnDelete();
             $table->foreignId('company_id')->nullable()->constrained('companies')->nullOnDelete();

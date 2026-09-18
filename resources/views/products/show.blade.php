@@ -34,7 +34,7 @@
     {{-- Image Display --}}
     <div>
         @if($product->image_path)
-            <img src="{{ asset('storage/' . $product->image_path) }}" alt="{{ $product->name }}" width="200">
+            <img src="{{ asset('storage/' . $product->image_path) }}" alt="{{ $product->name_en }}" width="200">
         @else
             <div style="display: grid; place-content: center; width: 200px; height: 200px; background: #ccc; color: white;">
                 No Image
@@ -45,8 +45,8 @@
     <hr>
 
     {{-- Product Details --}}
-    <h1>{{ $product->name }}</h1>
-    <p>{{ $product->description ?? 'No description.' }}</p>
+    <h1>{{ $product->name_en }}</h1>
+    <p>{{ $product->description_en ?? 'No description.' }}</p>
 
     <ul>
         <li><strong>GTIN:</strong> {{ $product->gtin }}</li>
@@ -90,8 +90,11 @@
                 </div>
                 <div>
                     <label>Review:</label><br>
-                    <textarea name="body" required></textarea>
+                    <textarea class="form-control @error('body') is-invalid @enderror" name="body" required>{{ old('body') }}</textarea>
                 </div>
+                @error('body')
+                    <div class="text-danger">{{ $message }}</div>
+                @enderror
                 <button type="submit">Submit Review</button>
             </form>
         @endif

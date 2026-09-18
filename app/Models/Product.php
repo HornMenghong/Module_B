@@ -14,7 +14,7 @@ class Product extends Model
     use HasFactory;
 
     protected $fillable = [
-        'gtin', 'name', 'description', 'brand',
+        'gtin', 'name_en', 'name_fr', 'description_en', 'description_fr', 'brand',
         'category_id', 'company_id', 'country_of_origin', 'gross_weight', 'net_weight',
         'weight_unit', 'image_path', 'is_hidden'
     ];
@@ -62,8 +62,14 @@ class Product extends Model
     public function toApiArray(): array
     {
         return [
-            'name' => $this->name,
-            'description' => $this->description,
+            'name' => [
+                "en" => $this->name_en,
+                "fr" => $this->name_fr
+            ],
+            'description' => [
+                "en" => $this->description_en,
+                "fr" => $this->description_fr,
+            ],
             'gtin' => $this->gtin,
             'brand' => $this->brand,
             'category' => $this->category?->name ?? '',

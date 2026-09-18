@@ -22,8 +22,11 @@ class UserController extends Controller
     {
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:255'],
-            'username' => ['required', 'string', 'max:255', 'unique:users,username'],
+            'username' => ['required', 'string', 'max:255', 'regex:/[a-zA-Z]/', 'regex:/[0-9]/', 'unique:users,username'],
             'password' => ['required', 'string', 'min:6', 'confirmed'],
+        ],
+        [
+            'username.regex' => 'Username must contain at least one letter and one number.',
         ]);
 
         $user = User::create([

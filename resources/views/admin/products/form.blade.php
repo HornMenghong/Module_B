@@ -1,4 +1,3 @@
-```php
 @extends('layouts.app')
 
 @section('title', $product->exists ? 'Update Product' : 'Add Product')
@@ -80,21 +79,41 @@
             </div>
 
             <div>
-                <label for="name">Product Name</label><br>
-                <input type="text" id="name" name="name" value="{{ old('name', $product->name) }}"
-                    class="form-control @error('name') is-invalid @enderror">
+                <label for="name_en">Product Name</label><br>
+                <input type="text" id="name_en" name="name_en" value="{{ old('name_en', $product->name_en) }}"
+                    class="form-control @error('name_en') is-invalid @enderror">
 
-                @error('name')
+                @error('name_en')
                     <div class="text-danger">{{ $message }}</div>
                 @enderror
             </div>
 
             <div>
-                <label for="description">Description</label><br>
-                <textarea id="description" name="description" rows="3"
-                    class="form-control @error('description') is-invalid @enderror">{{ old('description', $product->description) }}</textarea>
+                <label for="name_fr">French Product Name</label><br>
+                <input type="text" id="name_fr" name="name_fr" value="{{ old('name_fr', $product->name_fr) }}"
+                    class="form-control @error('name_fr') is-invalid @enderror">
 
-                @error('description')
+                @error('name_fr')
+                    <div class="text-danger">{{ $message }}</div>
+                @enderror
+            </div>
+
+            <div>
+                <label for="description_en">Description</label><br>
+                <textarea id="description_en" name="description_en" rows="3"
+                    class="form-control @error('description') is-invalid @enderror">{{ old('description_en', $product->description_en) }}</textarea>
+
+                @error('description_en')
+                    <div class="text-danger">{{ $message }}</div>
+                @enderror
+            </div>
+
+            <div>
+                <label for="description_fr">Description</label><br>
+                <textarea id="description_fr" name="description_fr" rows="3"
+                    class="form-control @error('description') is-invalid @enderror">{{ old('description_fr', $product->description_fr) }}</textarea>
+
+                @error('description_fr')
                     <div class="text-danger">{{ $message }}</div>
                 @enderror
             </div>
@@ -290,4 +309,3 @@
     </script>
 
 @endsection
-```

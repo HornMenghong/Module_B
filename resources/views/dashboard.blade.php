@@ -46,7 +46,7 @@
             <div class="card h-100">
               {{-- Image on Top --}}
               @if($product->image_path)
-                <img src="{{ $product->image_url }}" class="card-img-top p-2" alt="{{ $product->name }}" style="height: 200px; object-fit: contain;">
+                <img src="{{ $product->image_url }}" class="card-img-top p-2" alt="{{ $product->name_en }}" style="height: 200px; object-fit: contain;">
               @else
                 <div style="display: grid; place-content: center; width: 200px; height: 200px; background: #ccc; color: white;">
                     No Image
@@ -56,7 +56,7 @@
               <div class="card-body">
                 <h5 class="card-title mb-3">
                     <a href="{{ route('products.show', $product->gtin) }}" class="text-decoration-none">
-                        {{ $product->name }}
+                        {{ $product->name_en }}
                     </a>
                 </h5>
 
@@ -68,7 +68,7 @@
                     <li><strong>Country of Origin:</strong> {{ $product->country_of_origin }}</li>
                     <li><strong>Gross Weight:</strong> {{ $product->gross_weight }} {{ $product->weight_unit }}</li>
                     <li><strong>Net Weight:</strong> {{ $product->net_weight }} {{ $product->weight_unit }}</li>
-                    <li class="mt-2 text-muted">{{ Str::limit($product->description, 80) }}</li>
+                    <li class="mt-2 text-muted">{{ Str::limit($product->description_en, 80) }}</li>
                 </ul>
               </div>
 

@@ -35,7 +35,7 @@ class DashboardController extends Controller
             }
         }
 
-        $products = $query->orderBy('name')->get();
+        $products = $query->orderBy('name_en')->get();
         $categories = Category::orderBy('name')->get();
         $companies = Company::active()->orderBy('name')->get();
 

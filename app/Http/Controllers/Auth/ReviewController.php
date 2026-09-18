@@ -15,7 +15,7 @@ class ReviewController extends Controller
 
         $validated = $request->validate([
             'rating' => 'required|integer|min:1|max:5',
-            'body' => 'required|string|max:1000',
+            'body' => 'required|string|max:200',
         ]);
 
         $review = new Review();

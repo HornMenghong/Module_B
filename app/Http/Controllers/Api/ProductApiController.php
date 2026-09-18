@@ -23,8 +23,10 @@ class ProductApiController extends Controller
         if ($request->filled('query')) {
             $keyword = $request->input('query');
             $query->where(function ($q) use ($keyword) {
-                $q->where('name', 'LIKE', "%{$keyword}%")
-                  ->orWhere('description', 'LIKE', "%{$keyword}%");
+                $q->where('name_en', 'LIKE', "%{$keyword}%")
+                  ->orWhere('name_fr', 'LIKE', "%{$keyword}%")
+                  ->orWhere('description_en', 'LIKE', "%{$keyword}%")
+                  ->orWhere('description_fr', 'LIKE', "%{$keyword}%");
             });
         }
 
@@ -56,9 +58,7 @@ class ProductApiController extends Controller
 
         // Return 404 if product does not exist or is hidden
         if (!$product) {
-            return response()->json([
-                'message' => 'Product not found'
-            ], 404);
+            abort(404);
         }
 
         return response()->json($product->toApiArray(), 200);

@@ -10,16 +10,6 @@
 
             <h2 class="mb-4">Sign Up</h2>
 
-            @if ($errors->any())
-                <div class="alert alert-danger">
-                    <ul class="mb-0">
-                        @foreach ($errors->all() as $error)
-                            <li>{{ $error }}</li>
-                        @endforeach
-                    </ul>
-                </div>
-            @endif
-
             <form method="POST" action="{{ route('signup.post') }}">
                 @csrf
 
@@ -41,12 +31,15 @@
 
                     <input
                         type="text"
-                        class="form-control"
+                        class="form-control @error("username") is-invalid @enderror"
                         id="username"
                         name="username"
                         value="{{ old('username') }}"
                         required
                     >
+                    @error('username')
+                        <div class="text-danger">{{ $message }}</div>
+                    @enderror
                 </div>
 
                 <div class="mb-3">

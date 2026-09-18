@@ -113,8 +113,10 @@ class ProductController extends Controller
     {
         return $request->validate([
             'gtin' => ['required', 'min:13', 'max:14', Rule::unique('products', 'gtin')->ignore($excludeId)],
-            'name' => 'required|string',
-            'description' => 'required|string',
+            'name_en' => 'required|string',
+            'name_fr' => 'required|string',
+            'description_en' => 'required|string',
+            'description_fr' => 'required|string',
             'brand' => 'required|string',
             'country_of_origin' => 'required|string',
             'category_id' => 'required|exists:categories,id',
